@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+/*
+  Identidad FCI · UNACAR
+  Azul marino del logotipo, cielo claro de las láminas oficiales y un color
+  por carrera: IDM amarillo, ISC rojo, ITCC azul. Niveles curriculares en
+  amarillo / verde / azul, como en las mallas de seriación.
+*/
+@theme {
+  --color-bg: #f4f8fc;
+  --color-surface: #ffffff;
+  --color-sky: #e3f1fb;
+  --color-sky-2: #c9e5f7;
+  --color-ink: #0a1d5e;
+  --color-body: #2b3a5c;
+  --color-muted: #5f6f93;
+  --color-line: #d8e2ef;
+
+  --color-idm: #f4c20d;
+  --color-isc: #e8423f;
+  --color-itcc: #1c95d8;
+  --color-prof: #8cc63f;
+
+  --font-display: var(--font-exo), system-ui, sans-serif;
+  --font-sans: var(--font-atkinson), system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-body);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-idm);
+  color: var(--color-ink);
+}
+
+/* Trazas de circuito muy sutiles, como en el material gráfico de la facultad */
+.circuit {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgb(10 29 94 / 0.09) 1.2px, transparent 0);
+  background-size: 26px 26px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-itcc);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
